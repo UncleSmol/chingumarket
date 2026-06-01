@@ -1,0 +1,222 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Space+Grotesk:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-indigo: #0F766E;
+  --color-brand-rose: #B91C1C;
+  --color-brand-emerald: #047857;
+  --color-brand-amber: #D97706;
+  
+  --shadow-bento: 0 1px 0 rgba(69, 10, 10, 0.18);
+  --shadow-bento-lg: 0 12px 30px rgba(69, 10, 10, 0.08);
+}
+
+@layer base {
+  :root,
+  :root[data-theme="asian"] {
+    --market-bg: #fff7e6;
+    --market-surface: #fffaf0;
+    --market-surface-strong: #fff3d5;
+    --market-ink: #450a0a;
+    --market-muted: rgba(69, 10, 10, 0.62);
+    --market-soft: rgba(69, 10, 10, 0.1);
+    --market-line: rgba(69, 10, 10, 0.15);
+    --market-accent: #b91c1c;
+    --market-jade: #047857;
+    --market-gold: #d97706;
+    --market-pattern-dot: rgba(127, 29, 29, 0.16);
+    --market-pattern-fold: rgba(217, 119, 6, 0.08);
+    --market-wash-a: rgba(185, 28, 28, 0.16);
+    --market-wash-b: rgba(4, 120, 87, 0.12);
+    --market-wash-c: rgba(217, 119, 6, 0.14);
+  }
+
+  :root[data-theme="light"] {
+    --market-bg: #f8f4ec;
+    --market-surface: #fffdf8;
+    --market-surface-strong: #f0eadf;
+    --market-ink: #241611;
+    --market-muted: rgba(36, 22, 17, 0.62);
+    --market-soft: rgba(36, 22, 17, 0.09);
+    --market-line: rgba(36, 22, 17, 0.14);
+    --market-accent: #9f2d20;
+    --market-jade: #276749;
+    --market-gold: #aa6b12;
+    --market-pattern-dot: rgba(36, 22, 17, 0.12);
+    --market-pattern-fold: rgba(159, 45, 32, 0.06);
+    --market-wash-a: rgba(159, 45, 32, 0.12);
+    --market-wash-b: rgba(39, 103, 73, 0.1);
+    --market-wash-c: rgba(170, 107, 18, 0.1);
+  }
+
+  :root[data-theme="dark"] {
+    --market-bg: #150f0d;
+    --market-surface: #211816;
+    --market-surface-strong: #2d201c;
+    --market-ink: #fff3df;
+    --market-muted: rgba(255, 243, 223, 0.62);
+    --market-soft: rgba(255, 243, 223, 0.08);
+    --market-line: rgba(255, 243, 223, 0.14);
+    --market-accent: #ef4444;
+    --market-jade: #34d399;
+    --market-gold: #fbbf24;
+    --market-pattern-dot: rgba(255, 243, 223, 0.1);
+    --market-pattern-fold: rgba(239, 68, 68, 0.08);
+    --market-wash-a: rgba(239, 68, 68, 0.13);
+    --market-wash-b: rgba(52, 211, 153, 0.1);
+    --market-wash-c: rgba(251, 191, 36, 0.09);
+  }
+}
+
+@layer components {
+  .market-bg {
+    overflow: hidden;
+    background-color: var(--market-bg);
+    background-image:
+      linear-gradient(125deg, var(--market-wash-a), transparent 34%, var(--market-wash-b) 68%, transparent),
+      linear-gradient(235deg, transparent, var(--market-wash-c) 44%, transparent 76%),
+      linear-gradient(180deg, color-mix(in srgb, var(--market-surface) 56%, transparent), transparent 62%);
+    background-position: 0% 50%, 100% 50%, center;
+    background-size: 240% 240%, 220% 220%, cover;
+    animation: marketColorCycle 24s ease-in-out infinite alternate;
+  }
+
+  .market-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--market-bg) 12%, transparent), color-mix(in srgb, var(--market-bg) 72%, transparent));
+    pointer-events: none;
+  }
+
+  .market-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--market-surface) 22%, transparent), transparent);
+    transform: translateX(-36%);
+    animation: marketLightSweep 32s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .market-nav {
+    background-color: color-mix(in srgb, var(--market-bg) 90%, transparent);
+    border-color: var(--market-line);
+    color: var(--market-ink);
+  }
+
+  .market-panel {
+    background-color: color-mix(in srgb, var(--market-surface) 86%, transparent);
+    border-color: var(--market-line);
+    color: var(--market-ink);
+  }
+
+  .market-card {
+    background-color: color-mix(in srgb, var(--market-surface) 94%, transparent);
+    border-color: var(--market-line);
+    color: var(--market-ink);
+  }
+
+  .market-strong {
+    background-color: var(--market-surface-strong);
+  }
+
+  .market-muted {
+    color: var(--market-muted);
+  }
+
+  .market-accent {
+    color: var(--market-accent);
+  }
+
+  .market-border {
+    border-color: var(--market-line);
+  }
+
+  .market-hover:hover {
+    color: var(--market-accent);
+    border-color: color-mix(in srgb, var(--market-accent) 55%, transparent);
+  }
+
+  .bento-card {
+    background-color: color-mix(in srgb, var(--market-surface) 94%, transparent);
+    border-color: var(--market-line);
+    color: var(--market-ink);
+    @apply border rounded-md p-6 shadow-bento transition-all;
+  }
+  
+  .bento-card-interactive {
+    background-color: color-mix(in srgb, var(--market-surface) 94%, transparent);
+    border-color: var(--market-line);
+    color: var(--market-ink);
+    @apply border rounded-md p-5 shadow-bento transition-all hover:shadow-bento-lg active:shadow-none;
+  }
+
+  .btn-bento-primary {
+    @apply bg-brand-rose text-white px-7 py-3 rounded-sm font-black border border-brand-rose active:translate-y-px transition-all uppercase tracking-widest inline-block text-center cursor-pointer hover:bg-red-800;
+  }
+  
+  .btn-bento-secondary {
+    @apply bg-transparent text-red-950 px-6 py-3 rounded-sm font-bold border border-red-950/25 active:translate-y-px transition-all uppercase text-xs inline-block text-center cursor-pointer hover:border-brand-rose hover:text-brand-rose;
+  }
+
+  .badge-bento {
+    @apply px-3 py-1 rounded-sm text-[10px] font-black uppercase tracking-widest border border-red-950/20;
+  }
+}
+
+@keyframes marketColorCycle {
+  0% {
+    background-position: 0% 42%, 100% 60%, center;
+  }
+  50% {
+    background-position: 72% 58%, 26% 38%, center;
+  }
+  100% {
+    background-position: 100% 46%, 0% 54%, center;
+  }
+}
+
+@keyframes marketLightSweep {
+  0%, 18% {
+    transform: translateX(-46%);
+    opacity: 0.18;
+  }
+  48% {
+    transform: translateX(8%);
+    opacity: 0.28;
+  }
+  78%, 100% {
+    transform: translateX(42%);
+    opacity: 0.16;
+  }
+}
+
+@layer utilities {
+  :root[data-theme="asian"] .text-red-950\/45,
+  :root[data-theme="asian"] .text-red-950\/50,
+  :root[data-theme="asian"] .text-red-950\/55 {
+    color: rgba(69, 10, 10, 0.72);
+  }
+
+  :root[data-theme="asian"] .text-red-950\/60,
+  :root[data-theme="asian"] .text-red-950\/65,
+  :root[data-theme="asian"] .text-red-950\/70,
+  :root[data-theme="asian"] .text-red-950\/75 {
+    color: rgba(69, 10, 10, 0.82);
+  }
+}
+
+body {
+  color: var(--market-ink);
+  @apply bg-transparent antialiased selection:bg-brand-rose selection:text-white font-sans;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display font-black uppercase tracking-normal;
+}
+
+

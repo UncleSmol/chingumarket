@@ -1,0 +1,6 @@
+
+> phonix@0.0.0 dev
+> tsx server/index.ts
+
+◇ injected env (7) from .env // tip: ◈ secrets for agents [www.dotenvx.com]
+◇ injected env (0) from .env // tip: ◈ secrets for agents [www.dotenvx.com]

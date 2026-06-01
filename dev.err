@@ -1,0 +1,18 @@
+[2m22:38:46[22m [31m[1m[vite][22m[39m [31mInternal server error: Cannot apply unknown utility class `market-card`[39m
+  Plugin: [35m@tailwindcss/vite:generate:serve[39m
+  File: [36mC:/Users/Doctor Khoza/Desktop/doc/chingu/src/index.css[39m
+      at onInvalidCandidate (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:21:1511)
+      at $e (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:16:38457)
+      at file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:21:355
+      at $r (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:3:1733)
+      at I (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:3:1377)
+      at Ce (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:21:172)
+      at Hi (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:38:294)
+      at async ma (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:38:631)
+      at async wf (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/tailwindcss/dist/lib.mjs:38:1406)
+      at async su (C:\Users\Doctor Khoza\Desktop\doc\chingu\node_modules\@tailwindcss\node\dist\index.mjs:10:3457)
+      at async _.generate (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/@tailwindcss/vite/dist/index.mjs:1:5621)
+      at async TransformPluginContext.handler (file:///C:/Users/Doctor%20Khoza/Desktop/doc/chingu/node_modules/@tailwindcss/vite/dist/index.mjs:1:3103)
+      at async EnvironmentPluginContainer.transform (C:\Users\Doctor Khoza\Desktop\doc\chingu\node_modules\vite\dist\node\chunks\dep-Dq2t6Dq0.js:42348:18)
+      at async loadAndTransform (C:\Users\Doctor Khoza\Desktop\doc\chingu\node_modules\vite\dist\node\chunks\dep-Dq2t6Dq0.js:35740:27)
+      at async viteTransformMiddleware (C:\Users\Doctor Khoza\Desktop\doc\chingu\node_modules\vite\dist\node\chunks\dep-Dq2t6Dq0.js:37264:24)

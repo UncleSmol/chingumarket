@@ -1,0 +1,100 @@
+-- Sample Chingu Asian Market products.
+-- Safe to rerun: rows are upserted by id.
+
+insert into public.products (
+  id,
+  name,
+  brand,
+  category,
+  price,
+  description,
+  images,
+  specs,
+  stock_quantity,
+  rating,
+  review_count,
+  is_active
+) values
+  (
+    'samyang-buldak-carbonara-5-pack',
+    'Samyang Buldak Carbonara Ramen 5 Pack',
+    'Samyang',
+    'Noodles',
+    129.99,
+    'Creamy, spicy Korean ramen with the signature Buldak heat and a rich carbonara-style sauce.',
+    array['https://images.unsplash.com/photo-1612929633738-8fe44f7ec841?auto=format&fit=crop&w=900&q=80'],
+    '{"origin":"South Korea","pack":"5 x 130g","heat":"Hot","aisle":"Noodles"}'::jsonb,
+    24,
+    4.8,
+    0,
+    true
+  ),
+  (
+    'dragon-pearl-jasmine-rice-2kg',
+    'Dragon Pearl Jasmine Rice 2kg',
+    'Dragon Pearl',
+    'Rice & Grains',
+    89.99,
+    'Fragrant jasmine rice for stir fries, curries, rice bowls, and everyday family meals.',
+    array['https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80'],
+    '{"origin":"Thailand","size":"2kg","type":"Jasmine rice","aisle":"Rice & Grains"}'::jsonb,
+    18,
+    4.7,
+    0,
+    true
+  ),
+  (
+    'lee-kum-kee-light-soy-500ml',
+    'Lee Kum Kee Light Soy Sauce 500ml',
+    'Lee Kum Kee',
+    'Sauces',
+    59.99,
+    'A versatile light soy sauce for marinades, dipping sauces, fried rice, noodles, and stir fries.',
+    array['https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?auto=format&fit=crop&w=900&q=80'],
+    '{"origin":"Hong Kong","size":"500ml","type":"Light soy sauce","aisle":"Sauces"}'::jsonb,
+    30,
+    4.6,
+    0,
+    true
+  ),
+  (
+    'lotte-choco-pie-12-pack',
+    'Lotte Choco Pie 12 Pack',
+    'Lotte',
+    'Snacks',
+    74.99,
+    'Soft cake sandwiches with marshmallow filling and chocolate coating, packed for sharing.',
+    array['https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=900&q=80'],
+    '{"origin":"South Korea","pack":"12 pieces","type":"Sweet snack","aisle":"Snacks"}'::jsonb,
+    16,
+    4.5,
+    0,
+    true
+  ),
+  (
+    'ito-en-green-tea-bags-20',
+    'Ito En Green Tea Bags 20 Pack',
+    'Ito En',
+    'Tea & Drinks',
+    69.99,
+    'Clean Japanese green tea bags for everyday hot tea, iced tea, and light meals.',
+    array['https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=900&q=80'],
+    '{"origin":"Japan","pack":"20 tea bags","type":"Green tea","aisle":"Tea & Drinks"}'::jsonb,
+    20,
+    4.7,
+    0,
+    true
+  )
+on conflict (id) do update set
+  name = excluded.name,
+  brand = excluded.brand,
+  category = excluded.category,
+  price = excluded.price,
+  description = excluded.description,
+  images = excluded.images,
+  specs = excluded.specs,
+  stock_quantity = excluded.stock_quantity,
+  rating = excluded.rating,
+  review_count = excluded.review_count,
+  is_active = excluded.is_active,
+  updated_at = now();
